@@ -364,6 +364,7 @@ if menu == "Responder diagnóstico":
 
     with st.form("diagnostico"):
         st.subheader("Datos del participante")
+        matricula = st.text_input("Matrícula / ID colaborador")
         nombre = st.text_input("Nombre y apellido")
         email = st.text_input("Correo")
         area = st.text_input("Área / Equipo")
@@ -425,8 +426,8 @@ if menu == "Responder diagnóstico":
         submitted = st.form_submit_button("Enviar diagnóstico")
 
     if submitted:
-        if not nombre.strip() or not email.strip() or not area.strip():
-            st.error("Completa nombre, correo y área antes de enviar.")
+        if not matricula.strip() or not nombre.strip() or not email.strip() or not area.strip():
+            st.error("Completa matrícula, nombre, correo y área antes de enviar.")
             st.stop()
 
         unanswered = [q for q in QUESTIONS if answers.get(q["id"]) is None]
@@ -466,6 +467,7 @@ if menu == "Responder diagnóstico":
 
         summary_row = {
             "timestamp": datetime.now().isoformat(timespec="seconds"),
+            "matricula": matricula.strip(),
             "nombre": nombre.strip(),
             "email": email.strip(),
             "area": area.strip(),
@@ -505,7 +507,7 @@ if menu == "Responder diagnóstico":
         st.download_button(
             "Descargar mi resultado individual",
             data=pd.DataFrame([summary_row]).to_csv(index=False, encoding="utf-8-sig"),
-            file_name=f"resultado_{nombre.strip().replace(' ', '_')}.csv",
+            file_name=f"resultado_{matricula.strip()}_{nombre.strip().replace(' ', '_')}.csv",
             mime="text/csv"
         )
 
@@ -543,7 +545,7 @@ elif menu == "Panel admin":
 
             st.subheader("Resultados por persona")
             cols_to_show = [
-                "created_at", "nombre", "email", "area", "puntaje_pct",
+                "created_at", "matricula", "nombre", "email", "area", "puntaje_pct",
                 "nivel_sugerido", "ruta_recomendada", "recomendaciones_refuerzo",
                 "foco_reforzar_autopercibido", "comentario_participante"
             ]

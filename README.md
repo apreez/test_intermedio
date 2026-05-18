@@ -78,3 +78,34 @@ Para un uso más seguro en producción, se recomienda:
 - Usar una tabla de respuestas que no sea visible por anon.
 
 La clave admin de Streamlit evita que usuarios normales vean la tabla desde la interfaz, pero no reemplaza una seguridad backend completa si el link y claves son públicas.
+
+
+## Actualización: campo Matrícula / ID colaborador
+
+Esta versión agrega el campo `matricula` al formulario y al panel admin.
+
+Si ya tenías la app funcionando en Supabase, debes ejecutar una sola vez en **Supabase > SQL Editor**:
+
+```sql
+alter table public.results
+add column if not exists matricula text;
+```
+
+También puedes ejecutar el archivo:
+
+```text
+migration_add_matricula.sql
+```
+
+Luego reemplaza `app.py` en GitHub y reinicia la app en Streamlit Cloud (**Manage app > Reboot app**).
+
+En el panel admin verás ahora:
+
+- Matrícula
+- Nombre
+- Correo
+- Área
+- Puntaje
+- Nivel sugerido
+- Ruta recomendada
+- Recomendaciones de refuerzo
